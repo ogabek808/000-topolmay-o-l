@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Verification</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#101c35,#263f70);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: white;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  color: #222;
+  border-radius: 22px;
+  padding: 30px 25px;
+  text-align: center;
+  box-shadow: 0 15px 50px #0005;
+}
+
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  color: #2675e8;
+  margin-bottom: 15px;
+}
+
+.verified {
+  display: inline-block;
+  background: #1685ef;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  line-height: 22px;
+  font-size: 15px;
+}
+
+h2 {
+  margin-bottom: 12px;
+}
+
+p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+input:focus {
+  border-color: #2675e8;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #2675e8;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #155fc5;
+}
+
+.result {
+  display: none;
+  background: #f1f6ff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+
+.result a {
+  color: #176bce;
+}
+
+.note {
+  font-size: 12px;
+  margin-top: 20px;
+  color: #999;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="logo">Instagram <span class="verified">✓</span></div>
+
+  <h2>Bepul verifikatsiya</h2>
+
+  <p>
+    Instagram profilingiz uchun rasmiy
+    tasdiqlash arizasi sahifasiga o'ting.
+  </p>
+
+  <input
+    type="text"
+    id="username"
+    placeholder="Instagram nikini kiriting"
+  >
+
+  <button onclick="verify()">
+    Davom etish →
+  </button>
+
+  <div class="result" id="result">
+    <h3>Profil havolangiz tayyor!</h3>
+    <p id="profile"></p>
+    <a id="profileLink" target="_blank" rel="noopener">
+      Instagram profilini ko'rish
+    </a>
+    <br><br>
+    <button onclick="officialPage()">
+      Rasmiy arizaga o'tish
+    </button>
+  </div>
+
+  <div class="note">
+    Bu mustaqil yordamchi sayt. Verifikatsiyani
+    faqat Instagram tasdiqlaydi.
+  </div>
+</div>
+
+<script>
+function verify() {
+  let username = document
+    .getElementById("username")
+    .value.trim()
+    .replace(/^@/, "");
+
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(username)) {
+    alert("Instagram nikini to'g'ri kiriting!");
+    return;
+  }
+
+  let link = "https://www.instagram.com/" + username + "/";
+
+  document.getElementById("profile").textContent =
+    "@" + username;
+
+  document.getElementById("profileLink").href = link;
+
+  document.getElementById("result").style.display = "block";
+}
+
+function officialPage() {
+  window.open(
+    "https://www.instagram.com/accounts/verify/",
+    "_blank",
+    "noopener"
+  );
+}
+</script>
+
+</body>
+</html>

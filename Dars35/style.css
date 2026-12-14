@@ -1,0 +1,16 @@
+.inp{
+    position: relative;
+    top: 250px;
+    left: 650px;
+    border-style: groove;
+    border-radius: 10px;
+    font-family: 'Times New Roman', Times, serif';
+}
+.buton{
+    position: relative;
+    top: 250px;
+    left: 660px;
+    border: none;
+    border-radius: 15px;
+    background-color: lightblue;
+}

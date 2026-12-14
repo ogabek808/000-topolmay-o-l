@@ -1,0 +1,976 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ULTRA UZUM MARKET</title>
+
+<style>
+:root{
+ --purple:#7000ff;
+ --purple2:#8b35ff;
+ --bg:#f5f5fa;
+ --card:#fff;
+ --text:#252536;
+ --muted:#858597;
+ --border:#ececf2;
+ --green:#16a36a;
+ --red:#ed4b59;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.2s;
+}
+body.dark{
+ --bg:#15151e;
+ --card:#222230;
+ --text:#f5f5fa;
+ --muted:#aaaabc;
+ --border:#393948;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+.header{
+ background:var(--card);
+ position:sticky;top:0;z-index:20;
+ padding:15px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:18px;
+ box-shadow:0 3px 15px #0000000b;
+}
+.logo{font-size:23px;font-weight:900;color:var(--purple);white-space:nowrap}
+.search{
+ flex:1;max-width:550px;position:relative;
+}
+.search input{
+ width:100%;padding:14px 17px 14px 42px;
+ border:1px solid var(--border);border-radius:12px;
+ background:var(--bg);color:var(--text);outline:none;
+}
+.search span{position:absolute;left:14px;top:12px;font-size:19px}
+.header-actions{display:flex;gap:9px;align-items:center}
+.icon-btn{
+ background:var(--bg);color:var(--text);
+ padding:11px;border-radius:11px;font-size:18px;
+}
+.cart-button{
+ background:var(--purple);color:white;
+ padding:12px 17px;border-radius:11px;font-weight:bold;
+}
+.container{max-width:1450px;margin:auto;padding:25px 5%}
+.hero{
+ background:linear-gradient(120deg,#5500d9,#a35aff);
+ color:white;border-radius:23px;padding:45px;
+ display:flex;align-items:center;justify-content:space-between;
+ overflow:hidden;min-height:220px;
+}
+.hero h1{font-size:clamp(27px,4vw,44px);margin-bottom:13px}
+.hero p{opacity:.9;line-height:1.7}
+.hero .art{font-size:105px}
+.hero button{
+ margin-top:20px;background:white;color:#7000ff;
+ padding:13px 22px;border-radius:10px;font-weight:bold;
+}
+.features{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:14px;margin:22px 0;
+}
+.feature{
+ background:var(--card);padding:18px;border-radius:14px;
+ display:flex;gap:12px;align-items:center;
+ border:1px solid var(--border);
+}
+.feature span{font-size:27px}
+.feature small{display:block;color:var(--muted);margin-top:5px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;margin:35px 0 20px;
+}
+.section-head h2{font-size:23px}
+.categories{
+ display:flex;gap:10px;overflow-x:auto;padding:3px 0 15px;
+}
+.cat{
+ padding:11px 19px;border-radius:30px;
+ background:var(--card);color:var(--text);
+ white-space:nowrap;border:1px solid var(--border);
+}
+.cat.active{background:var(--purple);color:white;border-color:var(--purple)}
+.toolbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:17px}
+.toolbar select{
+ background:var(--card);color:var(--text);
+ border:1px solid var(--border);padding:11px;border-radius:10px;
+}
+.products{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:17px;
+}
+.product{
+ background:var(--card);border-radius:16px;
+ overflow:hidden;border:1px solid var(--border);
+ transition:.2s;position:relative;
+}
+.product:hover{transform:translateY(-5px);box-shadow:0 12px 25px #00000012}
+.product-image{
+ height:180px;background:linear-gradient(135deg,#f0e9ff,#faf7ff);
+ display:grid;place-items:center;font-size:75px;
+ position:relative;cursor:pointer;
+}
+.favorite{
+ position:absolute;right:12px;top:12px;
+ background:white;border-radius:50%;width:35px;height:35px;
+ font-size:18px;color:#777;
+}
+.favorite.active{color:#ed4b59}
+.discount-tag{
+ position:absolute;left:10px;top:10px;
+ background:#ff4d68;color:white;
+ font-size:11px;padding:6px 8px;border-radius:6px;
+}
+.product-body{padding:14px}
+.product-title{font-weight:700;font-size:15px;min-height:38px}
+.rating{font-size:12px;color:#f3a900;margin:9px 0}
+.product-price{font-size:19px;color:var(--purple);font-weight:900}
+.old-price{font-size:12px;color:var(--muted);text-decoration:line-through;margin-top:5px}
+.stock{font-size:11px;color:var(--muted);margin:10px 0}
+.add-button{
+ width:100%;background:#f0e8ff;color:var(--purple);
+ padding:11px;border-radius:9px;font-weight:bold;
+}
+.add-button:hover{background:var(--purple);color:white}
+.empty{
+ grid-column:1/-1;text-align:center;
+ background:var(--card);padding:50px;border-radius:15px;color:var(--muted);
+}
+.panel{
+ background:var(--card);padding:22px;border-radius:16px;
+ border:1px solid var(--border);margin-top:35px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+}
+.stat{background:var(--bg);padding:18px;border-radius:12px}
+.stat small{color:var(--muted)}
+.stat h2{color:var(--purple);margin-top:10px}
+.order{
+ border-bottom:1px solid var(--border);
+ padding:15px 0;display:flex;justify-content:space-between;gap:10px;
+}
+.order small{color:var(--muted);display:block;margin-top:6px}
+.status{color:var(--green);font-size:12px;font-weight:bold}
+footer{
+ text-align:center;padding:35px;color:var(--muted);
+ margin-top:30px;background:var(--card);
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#0009;z-index:50;
+ align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;max-width:560px;max-height:90vh;overflow:auto;
+ background:var(--card);color:var(--text);
+ padding:25px;border-radius:18px;
+}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.close{background:var(--bg);color:var(--text);padding:9px 12px;border-radius:8px}
+.cart-row{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:14px 0;border-bottom:1px solid var(--border);
+}
+.cart-row small{display:block;color:var(--muted);margin-top:6px}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{padding:7px 11px;background:var(--bg);color:var(--text);border-radius:7px}
+.remove{color:var(--red);background:transparent;font-size:17px}
+.field{
+ width:100%;padding:13px;border:1px solid var(--border);
+ background:var(--bg);color:var(--text);
+ border-radius:9px;margin:8px 0 13px;outline:none;
+}
+.promo-row{display:flex;gap:8px;margin:15px 0}
+.promo-row input{flex:1;min-width:0}
+.primary{
+ background:var(--purple);color:white;
+ padding:12px 17px;border-radius:9px;font-weight:bold;
+}
+.summary{
+ background:var(--bg);padding:16px;border-radius:12px;
+ line-height:2.2;margin:16px 0;
+}
+.summary div{display:flex;justify-content:space-between}
+.summary .total{font-size:21px;color:var(--purple);font-weight:900;border-top:1px solid var(--border);padding-top:8px}
+.checkout{width:100%;padding:15px;background:var(--purple);color:white;border-radius:10px;font-weight:bold}
+.message{font-size:13px;margin:8px 0}
+.success-icon{font-size:65px;text-align:center;margin:15px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-grid .field{margin:0}
+.toast{
+ position:fixed;bottom:25px;right:25px;z-index:100;
+ background:#242432;color:white;padding:15px 22px;
+ border-radius:11px;opacity:0;transform:translateY(15px);
+ transition:.25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.products{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ .header{flex-wrap:wrap;padding:13px 4%}
+ .search{order:3;flex-basis:100%;max-width:none}
+ .logo{font-size:19px}
+ .container{padding:18px 4%}
+ .hero{padding:27px}
+ .hero .art{font-size:60px}
+ .features{grid-template-columns:repeat(2,1fr)}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-image{height:130px;font-size:55px}
+ .product-body{padding:10px}
+ .product-title{font-size:13px}
+ .product-price{font-size:16px}
+ .toolbar{flex-wrap:wrap}
+ .stats{grid-template-columns:1fr}
+ .admin-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="logo">🟣 ULTRA UZUM</div>
+
+ <div class="search">
+  <span>🔍</span>
+  <input id="search" placeholder="Telefon, kompyuter, aksessuar...">
+ </div>
+
+ <div class="header-actions">
+  <button class="icon-btn" onclick="toggleTheme()">🌙</button>
+  <button class="icon-btn" onclick="showFavorites()">❤️</button>
+  <button class="cart-button" onclick="openModal('cartModal')">
+   🛒 <span id="cartCount">0</span>
+  </button>
+ </div>
+</header>
+
+<div class="container">
+
+<section class="hero">
+ <div>
+  <h1>Kelajak xaridlari shu yerda!</h1>
+  <p>Sevimli mahsulotlaringizni qulay narxlarda xarid qiling.</p>
+  <p>⚡ Tezkor xizmat | 🎁 Maxsus chegirmalar</p>
+  <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+   Xaridni boshlash →
+  </button>
+ </div>
+ <div class="art">🛍️</div>
+</section>
+
+<section class="features">
+ <div class="feature"><span>🚚</span><div><b>Tez yetkazish</b><small>Qulay yetkazib berish</small></div></div>
+ <div class="feature"><span>🔒</span><div><b>Xavfsiz xarid</b><small>Demo buyurtma tizimi</small></div></div>
+ <div class="feature"><span>🎁</span><div><b>Bonuslar</b><small>Har xaridda 1%</small></div></div>
+ <div class="feature"><span>💜</span><div><b>Chegirmalar</b><small>Maxsus promokodlar</small></div></div>
+</section>
+
+<div class="section-head">
+ <h2>🛍️ Mahsulotlar katalogi</h2>
+ <span id="resultCount"></span>
+</div>
+
+<div class="categories" id="categories"></div>
+
+<div class="toolbar">
+ <span>O'zingizga kerakli mahsulotni tanlang</span>
+ <select id="sort">
+  <option value="default">Saralash: Standart</option>
+  <option value="low">Arzonidan qimmatiga</option>
+  <option value="high">Qimmatidan arzoniga</option>
+  <option value="name">Nom bo'yicha</option>
+ </select>
+</div>
+
+<section class="products" id="catalog"></section>
+
+<section class="panel">
+ <div class="section-head">
+  <h2>📊 Bizning statistika</h2>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>Jami buyurtmalar</small><h2 id="statOrders">0</h2></div>
+  <div class="stat"><small>Jami savdo</small><h2 id="statSales">0</h2></div>
+  <div class="stat"><small>Sevimlilar</small><h2 id="statFav">0</h2></div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="section-head">
+  <h2>📦 Buyurtmalar tarixi</h2>
+ </div>
+ <div id="orders"></div>
+</section>
+
+<section class="panel">
+ <div class="section-head">
+  <h2>⚙️ Admin panel</h2>
+  <button class="primary" onclick="openModal('adminModal')">+ Mahsulot qo'shish</button>
+ </div>
+ <p style="color:var(--muted);font-size:13px">
+  Demo boshqaruv paneli. Mahsulot qo'shish va narxini o'zgartirish mumkin.
+ </p>
+ <div id="adminProducts"></div>
+</section>
+
+</div>
+
+<footer>
+ <h3 style="color:var(--purple)">ULTRA UZUM MARKET</h3>
+ <p style="margin-top:10px">© 2026 | Mini E-Commerce PRO loyihasi</p>
+ <p style="margin-top:7px">Bu o'quv maqsadidagi demo do'kon.</p>
+</footer>
+
+<!-- SAVAT -->
+<div class="modal" id="cartModal">
+ <div class="modal-box">
+  <div class="modal-top">
+   <h2>🛒 Mening savatim</h2>
+   <button class="close" onclick="closeModal('cartModal')">✕</button>
+  </div>
+
+  <div id="cartItems"></div>
+
+  <div class="promo-row">
+   <input class="field" id="promo" placeholder="Promokod kiriting">
+   <button class="primary" onclick="applyPromo()">Tekshirish</button>
+  </div>
+  <p id="promoMessage" class="message"></p>
+
+  <div class="summary">
+   <div><span>Mahsulotlar</span><b id="subtotal">0</b></div>
+   <div><span>Chegirma</span><b id="discount">0</b></div>
+   <div><span>Yetkazish</span><b id="delivery">0</b></div>
+   <div class="total"><span>Jami</span><span id="total">0</span></div>
+   <div><span>Bonus ball</span><b id="bonus">0</b></div>
+  </div>
+
+  <h3>📞 Buyurtma ma'lumotlari</h3>
+  <input class="field" id="phone" placeholder="+998901234567">
+  <input class="field" id="customerName" placeholder="Ismingiz">
+  <button class="checkout" onclick="checkout()">Buyurtmani tasdiqlash →</button>
+ </div>
+</div>
+
+<!-- MAHSULOT -->
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <div class="modal-top">
+   <h2>Mahsulot haqida</h2>
+   <button class="close" onclick="closeModal('detailModal')">✕</button>
+  </div>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<!-- ADMIN -->
+<div class="modal" id="adminModal">
+ <div class="modal-box">
+  <div class="modal-top">
+   <h2>⚙️ Yangi mahsulot</h2>
+   <button class="close" onclick="closeModal('adminModal')">✕</button>
+  </div>
+  <input class="field" id="newName" placeholder="Mahsulot nomi">
+  <div class="admin-grid">
+   <input class="field" id="newPrice" type="number" placeholder="Narxi">
+   <input class="field" id="newStock" type="number" placeholder="Ombordagi soni">
+   <input class="field" id="newCategory" placeholder="Kategoriya">
+   <input class="field" id="newImage" placeholder="Emoji, masalan 📱">
+  </div>
+  <button class="checkout" onclick="addProduct()">Mahsulotni qo'shish</button>
+ </div>
+</div>
+
+<!-- MUVAFFAQIYAT -->
+<div class="modal" id="successModal">
+ <div class="modal-box">
+  <div class="success-icon">🎉</div>
+  <h2 style="text-align:center">Buyurtma qabul qilindi!</h2>
+  <p id="successText" style="text-align:center;margin:20px 0;line-height:1.8"></p>
+  <button class="checkout" onclick="closeModal('successModal')">Ajoyib!</button>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// 1. DATA — MAHSULOTLAR
+// ==========================================
+
+const defaultProducts=[
+ {id:1,name:"iPhone 15 Pro",price:14500000,old:16000000,stock:8,category:"Telefonlar",image:"📱",rating:4.9},
+ {id:2,name:"Samsung Galaxy S24",price:10500000,old:12000000,stock:10,category:"Telefonlar",image:"📲",rating:4.8},
+ {id:3,name:"AirPods Pro 2",price:2200000,old:2700000,stock:15,category:"Aksessuarlar",image:"🎧",rating:4.9},
+ {id:4,name:"MacBook Air M3",price:16500000,old:18000000,stock:5,category:"Kompyuterlar",image:"💻",rating:5},
+ {id:5,name:"Apple Watch",price:3800000,old:4200000,stock:12,category:"Aksessuarlar",image:"⌚",rating:4.7},
+ {id:6,name:"PlayStation 5",price:7200000,old:8000000,stock:4,category:"Elektronika",image:"🎮",rating:4.9},
+ {id:7,name:"iPad Air",price:6500000,old:7100000,stock:7,category:"Kompyuterlar",image:"📟",rating:4.8},
+ {id:8,name:"JBL Speaker",price:950000,old:1200000,stock:20,category:"Elektronika",image:"🔊",rating:4.6},
+ {id:9,name:"Gaming Mouse",price:450000,old:550000,stock:30,category:"Aksessuarlar",image:"🖱️",rating:4.7},
+ {id:10,name:"Mechanical Keyboard",price:750000,old:900000,stock:18,category:"Aksessuarlar",image:"⌨️",rating:4.8},
+ {id:11,name:"Smart TV 55",price:8500000,old:9500000,stock:6,category:"Elektronika",image:"📺",rating:4.9},
+ {id:12,name:"Canon Camera",price:12500000,old:14000000,stock:3,category:"Elektronika",image:"📷",rating:4.8},
+ {id:13,name:"Power Bank",price:350000,old:450000,stock:25,category:"Aksessuarlar",image:"🔋",rating:4.5},
+ {id:14,name:"Gaming Laptop",price:18500000,old:20000000,stock:4,category:"Kompyuterlar",image:"🖥️",rating:4.9},
+ {id:15,name:"Bluetooth Headset",price:680000,old:850000,stock:16,category:"Aksessuarlar",image:"🎵",rating:4.6}
+];
+
+const PROMOS={
+ ITLIVE10:10,
+ YANGI20:20,
+ VIP30:30
+};
+
+const read=(key,fallback)=>{
+ try{
+  const value=localStorage.getItem(key);
+  return value===null?fallback:JSON.parse(value);
+ }catch{return fallback}
+};
+
+let products=read("ultra_products",defaultProducts);
+let cart=read("ultra_cart",[]);
+let orders=read("ultra_orders",[]);
+let favorites=read("ultra_favorites",[]);
+let discountPercent=0;
+let activePromo="";
+let activeCategory="Barchasi";
+let favoritesOnly=false;
+let orderCounter=Number(localStorage.getItem("ultra_order_counter"))||101;
+
+// ==========================================
+// 2. HELPER — PURE FUNCTIONS VA CLOSURE
+// ==========================================
+
+const money=value=>new Intl.NumberFormat("uz-UZ").format(value)+" so'm";
+
+function calcFinalPrice(items,percent){
+ const subtotal=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ const discount=Math.round(subtotal*percent/100);
+ const delivery=subtotal>=500000?0:(subtotal===0?0:25000);
+ return {subtotal,discount,delivery,total:subtotal-discount+delivery};
+}
+
+function createOrderNumber(){
+ let number=101;
+ return ()=>"#ORD-"+number++;
+}
+
+// Saqlangan hisoblagichni davom ettirish
+const nextOrderNumber=()=>{
+ const number=orderCounter++;
+ localStorage.setItem("ultra_order_counter",orderCounter);
+ return "#ORD-"+number;
+};
+
+function calculateBonus(total){
+ return Math.floor(total*0.01);
+}
+
+// ==========================================
+// 3. VALIDATION
+// ==========================================
+
+function validateOrder(items,phone,name){
+ if(items.length===0)return "Savatingiz bo'sh!";
+ if(!/^\+998\d{9}$/.test(phone))return "Telefon +998901234567 formatida bo'lishi kerak!";
+ if(!name.trim())return "Ismingizni kiriting!";
+
+ for(const item of items){
+  const product=products.find(p=>p.id===item.id);
+  if(!product)return "Mahsulot topilmadi!";
+  if(item.quantity>product.stock)return item.name+" omborda yetarli emas!";
+  if(item.quantity<=0)return "Mahsulot miqdori noto'g'ri!";
+ }
+
+ return null;
+}
+
+// ==========================================
+// 4. STORAGE
+// ==========================================
+
+function save(){
+ localStorage.setItem("ultra_products",JSON.stringify(products));
+ localStorage.setItem("ultra_cart",JSON.stringify(cart));
+ localStorage.setItem("ultra_orders",JSON.stringify(orders));
+ localStorage.setItem("ultra_favorites",JSON.stringify(favorites));
+}
+
+function toast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2500);
+}
+
+// ==========================================
+// 5. UI — KATALOG
+// ==========================================
+
+function renderCategories(){
+ const categories=["Barchasi",...new Set(products.map(p=>p.category))];
+ document.getElementById("categories").innerHTML=categories.map(c=>`
+  <button class="cat ${activeCategory===c?"active":""}"
+   onclick="selectCategory(${JSON.stringify(c)})">${c}</button>
+ `).join("");
+}
+
+function selectCategory(category){
+ activeCategory=category;
+ favoritesOnly=false;
+ renderCategories();
+ renderCatalog();
+}
+
+function renderCatalog(){
+ const search=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>
+  p.name.toLowerCase().includes(search)&&
+  (activeCategory==="Barchasi"||p.category===activeCategory)&&
+  (!favoritesOnly||favorites.includes(p.id))
+ );
+
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+
+ document.getElementById("resultCount").textContent=list.length+" ta mahsulot";
+
+ const box=document.getElementById("catalog");
+
+ if(!list.length){
+  box.innerHTML='<div class="empty">😕 Mahsulot topilmadi</div>';
+  return;
+ }
+
+ box.innerHTML=list.map(p=>`
+  <article class="product">
+   <div class="product-image" onclick="showDetail(${p.id})">
+    ${p.old>p.price?`<span class="discount-tag">-${Math.round((1-p.price/p.old)*100)}%</span>`:""}
+    <button class="favorite ${favorites.includes(p.id)?"active":""}"
+     onclick="event.stopPropagation();toggleFavorite(${p.id})">
+     ${favorites.includes(p.id)?"♥":"♡"}
+    </button>
+    ${p.image}
+   </div>
+   <div class="product-body">
+    <div class="product-title">${p.name}</div>
+    <div class="rating">⭐ ${p.rating} · ${p.category}</div>
+    <div class="product-price">${money(p.price)}</div>
+    ${p.old>p.price?`<div class="old-price">${money(p.old)}</div>`:""}
+    <div class="stock">📦 Omborda: ${p.stock} ta</div>
+    <button class="add-button" onclick="addToCart(${p.id})" ${p.stock<=0?"disabled":""}>
+     ${p.stock<=0?"Tugagan":"🛒 Savatga qo'shish"}
+    </button>
+   </div>
+  </article>
+ `).join("");
+}
+
+// ==========================================
+// 6. FAVORITES
+// ==========================================
+
+function toggleFavorite(id){
+ favorites=favorites.includes(id)
+  ?favorites.filter(x=>x!==id)
+  :[...favorites,id];
+
+ save();
+ renderCatalog();
+ updateStats();
+ toast("Sevimlilar yangilandi");
+}
+
+function showFavorites(){
+ favoritesOnly=!favoritesOnly;
+ activeCategory="Barchasi";
+ renderCategories();
+ renderCatalog();
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+ toast(favoritesOnly?"Sevimlilar ko'rsatilmoqda":"Barcha mahsulotlar");
+}
+
+// ==========================================
+// 7. PRODUCT DETAILS
+// ==========================================
+
+function showDetail(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ document.getElementById("detailContent").innerHTML=`
+  <div style="font-size:100px;text-align:center;background:var(--bg);padding:25px;border-radius:14px">${p.image}</div>
+  <h2 style="margin:18px 0">${p.name}</h2>
+  <p>⭐ ${p.rating} | ${p.category}</p>
+  <h2 style="color:var(--purple)">${money(p.price)}</h2>
+  <p style="color:var(--muted);margin:12px 0">Omborda ${p.stock} dona mavjud.</p>
+  <button class="checkout" onclick="addToCart(${p.id});closeModal('detailModal')">
+   Savatga qo'shish
+  </button>
+ `;
+ openModal("detailModal");
+}
+
+// ==========================================
+// 8. CART — CALLBACK
+// ==========================================
+
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p||p.stock<=0){toast("Mahsulot mavjud emas!");return;}
+
+ const item=cart.find(x=>x.id===id);
+
+ if(item){
+  if(item.quantity>=p.stock){toast("Omborda yetarli mahsulot yo'q!");return;}
+  item.quantity++;
+ }else{
+  cart.push({...p,quantity:1});
+ }
+
+ save();
+ renderCart();
+ toast("Mahsulot savatga qo'shildi!");
+}
+
+function changeQuantity(id,amount){
+ const item=cart.find(x=>x.id===id);
+ const p=products.find(x=>x.id===id);
+ if(!item||!p)return;
+
+ if(amount>0&&item.quantity>=p.stock){
+  toast("Stock chegarasiga yetdingiz!");
+  return;
+ }
+
+ item.quantity+=amount;
+ if(item.quantity<=0)cart=cart.filter(x=>x.id!==id);
+
+ save();
+ renderCart();
+}
+
+function removeCartItem(id){
+ cart=cart.filter(x=>x.id!==id);
+ save();
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+
+ if(cart.length===0){
+  box.innerHTML='<div class="empty">🛒 Savat hozircha bo\'sh</div>';
+ }else{
+  box.innerHTML=cart.map(item=>`
+   <div class="cart-row">
+    <div>
+     <b>${item.image} ${item.name}</b>
+     <small>${money(item.price*item.quantity)}</small>
+    </div>
+    <div class="qty">
+     <button onclick="changeQuantity(${item.id},-1)">−</button>
+     <b>${item.quantity}</b>
+     <button onclick="changeQuantity(${item.id},1)">+</button>
+     <button class="remove" onclick="removeCartItem(${item.id})">✕</button>
+    </div>
+   </div>
+  `).join("");
+ }
+
+ document.getElementById("cartCount").textContent=
+  cart.reduce((s,p)=>s+p.quantity,0);
+
+ updateSummary();
+}
+
+function updateSummary(){
+ const result=calcFinalPrice(cart,discountPercent);
+ document.getElementById("subtotal").textContent=money(result.subtotal);
+ document.getElementById("discount").textContent=money(result.discount);
+ document.getElementById("delivery").textContent=
+  result.delivery===0&&result.subtotal>0?"Bepul":money(result.delivery);
+ document.getElementById("total").textContent=money(result.total);
+ document.getElementById("bonus").textContent=calculateBonus(result.total);
+}
+
+// ==========================================
+// 9. PROMOCODE
+// ==========================================
+
+function applyPromo(){
+ const code=document.getElementById("promo").value.trim().toUpperCase();
+ const message=document.getElementById("promoMessage");
+ const subtotal=calcFinalPrice(cart,0).subtotal;
+
+ if(!Object.hasOwn(PROMOS,code)){
+  discountPercent=0;
+  activePromo="";
+  message.style.color="var(--red)";
+  message.textContent="❌ Promokod noto'g'ri!";
+ }else if(code==="VIP30"&&subtotal<=1000000){
+  discountPercent=0;
+  activePromo="";
+  message.style.color="var(--red)";
+  message.textContent="VIP30 uchun xarid 1 000 000 so'mdan yuqori bo'lishi kerak!";
+ }else{
+  discountPercent=PROMOS[code];
+  activePromo=code;
+  message.style.color="var(--green)";
+  message.textContent="✅ "+discountPercent+"% chegirma faollashtirildi!";
+ }
+
+ updateSummary();
+}
+
+// ==========================================
+// 10. CHECKOUT — BUYURTMA
+// ==========================================
+
+function checkout(){
+ const phone=document.getElementById("phone").value.trim();
+ const name=document.getElementById("customerName").value.trim();
+
+ const error=validateOrder(cart,phone,name);
+
+ if(error){toast(error);return;}
+
+ const result=calcFinalPrice(cart,discountPercent);
+
+ // Buyurtmani tasdiqlashdan oldin yana tekshirish
+ for(const item of cart){
+  const p=products.find(x=>x.id===item.id);
+  if(!p||p.stock<item.quantity){
+   toast("Mahsulot zaxirasi o'zgargan. Savatni tekshiring!");
+   return;
+  }
+ }
+
+ // Ombor kamayadi
+ cart.forEach(item=>{
+  const p=products.find(x=>x.id===item.id);
+  p.stock-=item.quantity;
+ });
+
+ const order={
+  id:nextOrderNumber(),
+  name,
+  phone,
+  items:cart.map(x=>({...x})),
+  subtotal:result.subtotal,
+  discount:result.discount,
+  total:result.total,
+  bonus:calculateBonus(result.total),
+  promo:activePromo,
+  date:new Date().toLocaleString("uz-UZ"),
+  status:"Tasdiqlandi"
+ };
+
+ orders.unshift(order);
+ cart=[];
+ discountPercent=0;
+ activePromo="";
+
+ document.getElementById("promo").value="";
+ document.getElementById("promoMessage").textContent="";
+ document.getElementById("phone").value="";
+ document.getElementById("customerName").value="";
+
+ save();
+ renderAll();
+
+ document.getElementById("successText").innerHTML=
+  `Hurmatli ${order.name}!<br>
+  Buyurtma raqamingiz: <b>${order.id}</b><br>
+  To'lov: <b>${money(order.total)}</b><br>
+  Bonus: <b>${order.bonus} ball</b>`;
+
+ closeModal("cartModal");
+ openModal("successModal");
+}
+
+// ==========================================
+// 11. ORDER HISTORY
+// ==========================================
+
+function renderOrders(){
+ const box=document.getElementById("orders");
+
+ if(!orders.length){
+  box.innerHTML='<div class="empty">Hozircha buyurtmalar yo\'q</div>';
+  return;
+ }
+
+ box.innerHTML=orders.map(o=>`
+  <div class="order">
+   <div>
+    <b>${o.id}</b>
+    <small>${o.name} · ${o.date}</small>
+    <small>${o.items.length} xil mahsulot · ${o.phone}</small>
+   </div>
+   <div style="text-align:right">
+    <b>${money(o.total)}</b>
+    <small class="status">${o.status}</small>
+   </div>
+  </div>
+ `).join("");
+}
+
+// ==========================================
+// 12. ADMIN PANEL
+// ==========================================
+
+function addProduct(){
+ const name=document.getElementById("newName").value.trim();
+ const price=Number(document.getElementById("newPrice").value);
+ const stock=Number(document.getElementById("newStock").value);
+ const category=document.getElementById("newCategory").value.trim();
+ const image=document.getElementById("newImage").value.trim()||"📦";
+
+ if(!name||!category||!Number.isFinite(price)||price<=0||
+  !Number.isInteger(stock)||stock<0){
+  toast("Ma'lumotlarni to'g'ri kiriting!");
+  return;
+ }
+
+ products.push({
+  id:Math.max(0,...products.map(p=>p.id))+1,
+  name,price,old:price,stock,category,image,rating:5
+ });
+
+ save();
+ renderAll();
+ closeModal("adminModal");
+
+ ["newName","newPrice","newStock","newCategory","newImage"].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ toast("Yangi mahsulot qo'shildi!");
+}
+
+function renderAdmin(){
+ document.getElementById("adminProducts").innerHTML=
+ products.map(p=>`
+  <div class="order">
+   <div>
+    <b>${p.image} ${p.name}</b>
+    <small>Stock: ${p.stock} · ${money(p.price)}</small>
+   </div>
+   <button class="close" onclick="editPrice(${p.id})">Narxni o'zgartirish</button>
+  </div>
+ `).join("");
+}
+
+function editPrice(id){
+ const p=products.find(x=>x.id===id);
+ const value=prompt(p.name+" uchun yangi narx:",p.price);
+
+ if(value===null)return;
+ const price=Number(value);
+
+ if(!Number.isFinite(price)||price<=0){
+  toast("Narx noto'g'ri!");
+  return;
+ }
+
+ p.price=price;
+ save();
+ renderAll();
+ toast("Narx yangilandi!");
+}
+
+// ==========================================
+// 13. STATISTICS
+// ==========================================
+
+function updateStats(){
+ document.getElementById("statOrders").textContent=orders.length;
+
+ const sales=orders.reduce((sum,o)=>sum+o.total,0);
+ document.getElementById("statSales").textContent=money(sales);
+
+ document.getElementById("statFav").textContent=favorites.length;
+}
+
+// ==========================================
+// 14. DARK MODE
+// ==========================================
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem(
+  "ultra_theme",
+  document.body.classList.contains("dark")?"dark":"light"
+ );
+}
+
+if(localStorage.getItem("ultra_theme")==="dark"){
+ document.body.classList.add("dark");
+}
+
+// ==========================================
+// 15. MODAL
+// ==========================================
+
+function openModal(id){
+ document.getElementById(id).classList.add("show");
+}
+
+function closeModal(id){
+ document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+ modal.addEventListener("click",e=>{
+  if(e.target===modal)modal.classList.remove("show");
+ });
+});
+
+// ==========================================
+// 16. SEARCH & SORT
+// ==========================================
+
+document.getElementById("search").addEventListener("input",renderCatalog);
+document.getElementById("sort").addEventListener("change",renderCatalog);
+
+// ==========================================
+// 17. REFRESH ALL UI
+// ==========================================
+
+function renderAll(){
+ renderCategories();
+ renderCatalog();
+ renderCart();
+ renderOrders();
+ renderAdmin();
+ updateStats();
+}
+
+// ==========================================
+// START
+// ==========================================
+
+renderAll();
+
+</script>
+</body>
+</html>
